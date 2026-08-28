@@ -4,11 +4,11 @@
 export const LIMIAR_IDEB_PAINEL = 5.0
 
 export const FAIXAS_PRIORIDADE = [
-  { chave: 'critica', rotulo: 'Crítica', min: -Infinity, max: 2.999, cor: '#9c2b1f' },
+  { chave: 'critica', rotulo: 'Crítica', min: -Infinity, max: 2.999, cor: '#a90c2c' },
   { chave: 'atencao', rotulo: 'Atenção', min: 3.0, max: 3.999, cor: '#c2571f' },
-  { chave: 'alerta', rotulo: 'Alerta', min: 4.0, max: 4.999, cor: '#b68a1e' },
-  { chave: 'adequada', rotulo: 'Adequada', min: 5.0, max: Infinity, cor: '#2f6b4f' },
-  { chave: 'sem_dado', rotulo: 'Sem dado', min: null, max: null, cor: '#8a8578' },
+  { chave: 'alerta', rotulo: 'Alerta', min: 4.0, max: 4.999, cor: '#b7891f' },
+  { chave: 'adequada', rotulo: 'Adequada', min: 5.0, max: Infinity, cor: '#0d8a51' },
+  { chave: 'sem_dado', rotulo: 'Sem dado', min: null, max: null, cor: '#7c8fa0' },
 ]
 
 export function classificarPrioridade(ideb) {

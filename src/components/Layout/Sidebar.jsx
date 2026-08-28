@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { useDados } from '../../context/DataContext'
+import ThemeToggle from '../UI/ThemeToggle'
 
 const ITENS_NAV = [
   { to: '/', rotulo: 'Visão geral', icone: '◆', fim: true },
@@ -56,7 +57,8 @@ export default function Sidebar() {
       </nav>
 
       <div className="rodape-lateral">
-        <div className="flex-linha espaco-entre" style={{ marginBottom: 6 }}>
+        <ThemeToggle />
+        <div className="flex-linha espaco-entre" style={{ margin: '14px 0 6px' }}>
           <span>Registros carregados</span>
           <strong className="texto-mono">{total}</strong>
         </div>

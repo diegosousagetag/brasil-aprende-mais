@@ -1,8 +1,9 @@
 /* ============================================================================
-   Brasil Aprende+ — direção visual "Atlas Editorial"
-   Um sistema de tokens inspirado em jornalismo de dados impresso: papel
-   quente, tinta escura, regras finas, serifada nos títulos e uma paleta de
-   prioridade terracota → dourado → verde-oliva. Funciona em claro e escuro.
+   Brasil Aprende+ — direção visual "Atlas Editorial" com paleta institucional
+   Cores derivadas do Manual de Identidade Visual do Governo do Estado do
+   Amazonas (azul e vermelho da assinatura oficial + verde e dourado do
+   brasão). Dois temas — claro ("clean") e escuro — alternáveis pelo usuário
+   (ver ThemeContext) ou seguindo o sistema operacional por padrão.
    ========================================================================= */
 
 :root {
@@ -10,33 +11,35 @@
   --fonte-corpo: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --fonte-dado: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
 
-  --papel: #f6f1e6;
-  --papel-elevado: #fffdf7;
-  --papel-fundo-mapa: #efe8d6;
-  --tinta: #211d15;
-  --tinta-suave: #52493a;
-  --tinta-fraca: #8c8270;
-  --regra: #d9cfb6;
-  --regra-forte: #b9ac8c;
+  --papel: #f4f7fa;
+  --papel-elevado: #ffffff;
+  --papel-fundo-mapa: #eaf0f5;
+  --tinta: #16232f;
+  --tinta-suave: #47586a;
+  --tinta-fraca: #7c8fa0;
+  --regra: #e0e7ee;
+  --regra-forte: #c2cedb;
 
-  --acento: #9c2b1f;
-  --acento-suave: #f2e0d3;
-  --acento-hover: #7e2118;
-  --dourado: #a9791e;
-  --dourado-suave: #f3e8cf;
-  --verde: #2f6b4f;
-  --verde-suave: #e1ece5;
-  --azul: #1f3a5f;
-  --azul-suave: #e2e8ef;
-  --neutro-suave: #e8e2d2;
+  --acento: #00518f;
+  --acento-suave: #e1edf7;
+  --acento-hover: #003c6b;
+  --dourado: #b7891f;
+  --dourado-suave: #faf0d9;
+  --verde: #0d8a51;
+  --verde-suave: #dcf2e6;
+  --azul: #0092c7;
+  --azul-suave: #dcf1fa;
+  --vermelho: #a90c2c;
+  --vermelho-suave: #f7dee2;
+  --neutro-suave: #e7edf3;
 
-  --prioridade-critica: #9c2b1f;
+  --prioridade-critica: #a90c2c;
   --prioridade-atencao: #c2571f;
-  --prioridade-alerta: #a9791e;
-  --prioridade-adequada: #2f6b4f;
-  --prioridade-sem-dado: #8c8270;
+  --prioridade-alerta: #b7891f;
+  --prioridade-adequada: #0d8a51;
+  --prioridade-sem-dado: #7c8fa0;
 
-  --sombra-cartao: 0 1px 2px rgba(33, 29, 21, 0.06), 0 6px 20px -8px rgba(33, 29, 21, 0.18);
+  --sombra-cartao: 0 1px 2px rgba(16, 32, 46, 0.06), 0 6px 20px -8px rgba(16, 32, 46, 0.18);
   --raio: 3px;
   --raio-grande: 6px;
 
@@ -45,50 +48,54 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --papel: #17140f;
-    --papel-elevado: #1e1a13;
-    --papel-fundo-mapa: #211d15;
-    --tinta: #f1ebdb;
-    --tinta-suave: #cabfa4;
-    --tinta-fraca: #8f8570;
-    --regra: #3a3324;
-    --regra-forte: #4d4530;
+    --papel: #0b1620;
+    --papel-elevado: #101d29;
+    --papel-fundo-mapa: #16232f;
+    --tinta: #edf3f8;
+    --tinta-suave: #b7c5d2;
+    --tinta-fraca: #8497a8;
+    --regra: #223444;
+    --regra-forte: #2d4658;
 
-    --acento: #e0725f;
-    --acento-suave: #3a251e;
-    --acento-hover: #ea8571;
-    --dourado: #d4ab5c;
-    --dourado-suave: #3a3018;
-    --verde: #6fae8d;
-    --verde-suave: #1c3527;
-    --azul: #85a5cc;
-    --azul-suave: #1c2c3f;
-    --neutro-suave: #2a2519;
+    --acento: #5da3e0;
+    --acento-suave: #17293b;
+    --acento-hover: #7cb6e8;
+    --dourado: #e6bc5c;
+    --dourado-suave: #2f2712;
+    --verde: #4ecf94;
+    --verde-suave: #123322;
+    --azul: #4fc1ec;
+    --azul-suave: #102c37;
+    --vermelho: #e2725f;
+    --vermelho-suave: #3a201d;
+    --neutro-suave: #1a2a38;
 
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --papel: #17140f;
-  --papel-elevado: #1e1a13;
-  --papel-fundo-mapa: #211d15;
-  --tinta: #f1ebdb;
-  --tinta-suave: #cabfa4;
-  --tinta-fraca: #8f8570;
-  --regra: #3a3324;
-  --regra-forte: #4d4530;
+  --papel: #0b1620;
+  --papel-elevado: #101d29;
+  --papel-fundo-mapa: #16232f;
+  --tinta: #edf3f8;
+  --tinta-suave: #b7c5d2;
+  --tinta-fraca: #8497a8;
+  --regra: #223444;
+  --regra-forte: #2d4658;
 
-  --acento: #e0725f;
-  --acento-suave: #3a251e;
-  --acento-hover: #ea8571;
-  --dourado: #d4ab5c;
-  --dourado-suave: #3a3018;
-  --verde: #6fae8d;
-  --verde-suave: #1c3527;
-  --azul: #85a5cc;
-  --azul-suave: #1c2c3f;
-  --neutro-suave: #2a2519;
+  --acento: #5da3e0;
+  --acento-suave: #17293b;
+  --acento-hover: #7cb6e8;
+  --dourado: #e6bc5c;
+  --dourado-suave: #2f2712;
+  --verde: #4ecf94;
+  --verde-suave: #123322;
+  --azul: #4fc1ec;
+  --azul-suave: #102c37;
+  --vermelho: #e2725f;
+  --vermelho-suave: #3a201d;
+  --neutro-suave: #1a2a38;
 
   color-scheme: dark;
 }
@@ -174,11 +181,86 @@ button {
   overflow-y: auto;
 }
 
+/* ---------------------------------------------------------------------- */
+/* Navegação mobile (<900px): barra superior + menu em painel deslizante   */
+/* ---------------------------------------------------------------------- */
+
+.barra-mobile {
+  display: none;
+}
+
 @media (max-width: 900px) {
-  .barra-lateral {
-    position: static;
-    height: auto;
+  .barra-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--papel-elevado);
+    border-bottom: 1px solid var(--regra);
+    position: sticky;
+    top: 0;
+    z-index: 40;
   }
+
+  .barra-mobile-marca {
+    font-family: var(--fonte-editorial);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--tinta);
+  }
+
+  .barra-lateral {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(84vw, 300px);
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    z-index: 60;
+  }
+
+  .barra-lateral .marca {
+    display: none;
+  }
+
+  .app-shell.menu-aberto .barra-lateral {
+    transform: translateX(0);
+    box-shadow: 16px 0 36px rgba(10, 16, 24, 0.28);
+  }
+
+  .fundo-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 14, 20, 0.5);
+    z-index: 50;
+  }
+}
+
+.botao-menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 4px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--regra-forte);
+  border-radius: var(--raio);
+  background: var(--papel-elevado);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.botao-menu span {
+  display: block;
+  height: 2px;
+  margin: 0 8px;
+  background: var(--tinta);
+  border-radius: 2px;
 }
 
 .marca {
@@ -200,7 +282,7 @@ button {
   height: 30px;
   border-radius: 50%;
   background: var(--acento);
-  color: #fdf6ec;
+  color: #ffffff;
   display: grid;
   place-items: center;
   font-family: var(--fonte-editorial);
@@ -304,10 +386,17 @@ button {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 14px 20px;
   padding-bottom: 18px;
   margin-bottom: 22px;
   border-bottom: 1px solid var(--regra);
+}
+
+@media (max-width: 700px) {
+  .cabecalho-pagina h2 {
+    font-size: 24px;
+  }
 }
 
 .cabecalho-pagina .dateline {
@@ -508,7 +597,7 @@ button {
 .botao.primario {
   background: var(--acento);
   border-color: var(--acento);
-  color: #fdf6ec;
+  color: #ffffff;
 }
 
 .botao.primario:hover {
@@ -532,6 +621,44 @@ button {
 .botao.pequeno {
   padding: 5px 10px;
   font-size: 12px;
+}
+
+.botao-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid var(--regra-forte);
+  background: var(--papel);
+  color: var(--tinta-suave);
+  padding: 8px 12px;
+  border-radius: var(--raio);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.botao-tema:hover {
+  background: var(--neutro-suave);
+  color: var(--tinta);
+}
+
+.botao-tema-icone {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.botao-tema.compacto {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.botao-tema.compacto .botao-tema-icone {
+  font-size: 16px;
 }
 
 /* ---------------------------------------------------------------------- */
@@ -793,7 +920,9 @@ table.tabela-editorial tbody tr:hover {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: rgba(246, 241, 230, 0.78);
+  /* mistura com a própria cor de fundo do tooltip para esmaecer o texto
+     secundário sem perder contraste ao trocar de tema */
+  color: color-mix(in srgb, var(--papel) 78%, var(--tinta));
 }
 
 /* ---------------------------------------------------------------------- */
@@ -876,8 +1005,8 @@ table.tabela-editorial tbody tr:hover {
 }
 
 .aviso-caixa.tom-critico {
-  border-left-color: var(--acento);
-  background: var(--acento-suave);
+  border-left-color: var(--vermelho);
+  background: var(--vermelho-suave);
 }
 
 .lista-simples {

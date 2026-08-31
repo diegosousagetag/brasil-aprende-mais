@@ -8,7 +8,9 @@ export function analisarCsv(textoOuArquivo) {
       header: true,
       delimiter: ';',
       skipEmptyLines: true,
-      transformHeader: (h) => h.trim().toUpperCase(),
+      // O replace cobre o caso raro de um BOM (U+FEFF) sobrar no primeiro
+      // cabeçalho — .trim() sozinho não remove esse caractere.
+      transformHeader: (h) => h.replace(/^﻿/, '').trim().toUpperCase(),
       transform: (v) => (typeof v === 'string' ? v.trim() : v),
       complete: (resultado) => resolve(resultado),
       error: (erro) => reject(erro),

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from './Sidebar'
+import Footer from './Footer'
 import ThemeToggle from '../UI/ThemeToggle'
 
 export default function AppShell() {
@@ -44,6 +45,7 @@ export default function AppShell() {
 
       <main className="conteudo-principal">
         <Outlet />
+        <Footer />
       </main>
     </div>
   )

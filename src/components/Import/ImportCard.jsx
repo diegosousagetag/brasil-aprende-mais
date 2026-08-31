@@ -6,8 +6,22 @@ function formatarData(iso) {
   return new Date(iso).toLocaleString('pt-BR')
 }
 
+// Decodifica o arquivo tentando UTF-8 primeiro; se os bytes não forem UTF-8
+// válido, cai para Windows-1252 (o "ANSI" que o Excel em pt-BR usa por
+// padrão ao salvar como CSV). `arquivo.text()` sempre assume UTF-8 e, nesse
+// caso, substitui cada acento por "�" (U+FFFD) de forma irreversível — por
+// isso decodificamos os bytes brutos manualmente em vez de usar esse atalho.
+async function lerTextoComEncodingAutomatico(arquivo) {
+  const bytes = await arquivo.arrayBuffer()
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+  } catch {
+    return new TextDecoder('windows-1252').decode(bytes)
+  }
+}
+
 async function lerArquivoComoLinhas(arquivo) {
-  const texto = await arquivo.text()
+  const texto = await lerTextoComEncodingAutomatico(arquivo)
   if (arquivo.name.toLowerCase().endsWith('.json')) {
     const conteudo = JSON.parse(texto)
     const linhas = Array.isArray(conteudo) ? conteudo : conteudo.data || conteudo.linhas

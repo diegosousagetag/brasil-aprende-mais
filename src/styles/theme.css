@@ -382,6 +382,41 @@ button {
   }
 }
 
+/* ---------------------------------------------------------------------- */
+/* Rodapé institucional                                                   */
+/* ---------------------------------------------------------------------- */
+
+.rodape-app {
+  /* margens negativas cancelam o padding de .conteudo-principal para a
+     barra encostar nas bordas da área de conteúdo */
+  margin: 40px -34px -60px;
+  padding: 22px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* azul-marinho fixo (não segue o tema) para contrastar com o azul claro
+     da arte oficial — ela fica ilegível sobre fundos claros ou escuros
+     demais do sistema */
+  background: #0b2440;
+}
+
+.rodape-app-logo {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .rodape-app {
+    margin: 32px -16px -48px;
+    padding: 18px 16px;
+  }
+
+  .rodape-app-logo {
+    height: 22px;
+  }
+}
+
 .cabecalho-pagina {
   display: flex;
   align-items: flex-start;

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react'
 import { buscarCsv } from '../utils/csv'
-import { paraNumeroPtBr, classificarPrioridade, chaveEscola } from '../utils/format'
+import { paraNumeroPtBr, classificarPrioridade, classificarStatusMeta, chaveEscola } from '../utils/format'
 import { buscarMunicipioPorNome } from '../data/municipiosIBGE'
 
 const DataContext = createContext(null)
@@ -134,6 +134,7 @@ export function DataProvider({ children }) {
         const desempenho = mapaDesempenho.get(chave) || {}
         const docente = mapaDocente.get(chave) || {}
         const ideb2025 = paraNumeroPtBr(desempenho.IDEB_2025)
+        const metaPactuadaInep = paraNumeroPtBr(desempenho.META_PACTUADA_INEP)
         const municipioIbge = buscarMunicipioPorNome(linha.MUNICIPIO)
 
         return {
@@ -153,9 +154,10 @@ export function DataProvider({ children }) {
           atingidaEstiagemCheia: paraBooleanoOuNulo(linha.ATINGIDA_POR_ESTIAGEM_CHEIA_2025),
           passouReforma: paraBooleanoOuNulo(linha.PASSOU_POR_REFORMA_2025),
           observacoesContextuais: linha.OBSERVACOES_CONTEXTUAIS || null,
+          frequenciaSigeam: paraNumeroPtBr(linha.PERC_FREQ_SIGEAM),
 
           ideb2025,
-          metaPactuadaInep: paraNumeroPtBr(desempenho.META_PACTUADA_INEP),
+          metaPactuadaInep,
           qtdMatriculas: paraNumeroPtBr(desempenho.QTD_MATRICULAS),
           qtdTurmas: paraNumeroPtBr(desempenho.QTD_TURMAS),
 
@@ -165,6 +167,7 @@ export function DataProvider({ children }) {
           possuiPedagogoApoio: paraBooleanoOuNulo(docente.POSSUI_PEDAGOGO_APOIO_2025),
 
           prioridade: classificarPrioridade(ideb2025),
+          statusMeta: classificarStatusMeta(ideb2025, metaPactuadaInep),
         }
       })
   }, [fontes])

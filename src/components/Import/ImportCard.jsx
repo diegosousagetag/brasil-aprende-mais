@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { analisarCsv, identificarAba } from '../../utils/csv'
+import { analisarCsv, identificarAba, normalizarCabecalho } from '../../utils/csv'
 
 function formatarData(iso) {
   if (!iso) return null
@@ -29,7 +29,7 @@ async function lerArquivoComoLinhas(arquivo) {
     return linhas.map((linha) => {
       const normalizado = {}
       for (const [chave, valor] of Object.entries(linha)) {
-        normalizado[chave.trim().toUpperCase()] = typeof valor === 'string' ? valor.trim() : valor
+        normalizado[normalizarCabecalho(chave)] = typeof valor === 'string' ? valor.trim() : valor
       }
       return normalizado
     })

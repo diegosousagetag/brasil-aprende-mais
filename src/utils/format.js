@@ -21,6 +21,24 @@ export function classificarPrioridade(ideb) {
   )
 }
 
+// Status de desempenho: compara o IDEB 2025 da escola com a meta pactuada
+// junto ao Inep (ambos vêm da aba "Desempenho IDEB"). `tom` reaproveita as
+// cores já existentes das pílulas de prioridade (adequada/crítica/sem dado).
+export const STATUS_META = [
+  { chave: 'atingiu', rotulo: 'Meta atingida', tom: 'adequada' },
+  { chave: 'nao_atingiu', rotulo: 'Meta não atingida', tom: 'critica' },
+  { chave: 'sem_dado', rotulo: 'Sem dado', tom: 'sem_dado' },
+]
+
+export function classificarStatusMeta(ideb, meta) {
+  const idebValido = typeof ideb === 'number' && !Number.isNaN(ideb)
+  const metaValida = typeof meta === 'number' && !Number.isNaN(meta)
+  if (!idebValido || !metaValida) {
+    return STATUS_META.find((s) => s.chave === 'sem_dado')
+  }
+  return STATUS_META.find((s) => s.chave === (ideb >= meta ? 'atingiu' : 'nao_atingiu'))
+}
+
 // A planilha de origem usa vírgula decimal (padrão pt-BR): "3,5" -> 3.5
 export function paraNumeroPtBr(valor) {
   if (valor === null || valor === undefined) return null

@@ -9,6 +9,7 @@ export const FILTROS_PADRAO = {
   etapas: [], // vazio = todas
   redes: [], // vazio = todas
   prioridades: [], // vazio = todas
+  statusMeta: [], // vazio = todos
   idebMin: 0,
   idebMax: 10,
 }
@@ -40,6 +41,7 @@ export function FiltersProvider({ children }) {
     if (filtros.etapas.length) n++
     if (filtros.redes.length) n++
     if (filtros.prioridades.length) n++
+    if (filtros.statusMeta.length) n++
     if (filtros.idebMin > FILTROS_PADRAO.idebMin || filtros.idebMax < FILTROS_PADRAO.idebMax) n++
     return n
   }, [filtros])
@@ -70,6 +72,7 @@ export function aplicarFiltros(escolas, filtros) {
     if (filtros.etapas.length && !filtros.etapas.includes(e.etapa)) return false
     if (filtros.redes.length && !filtros.redes.includes(e.rede)) return false
     if (filtros.prioridades.length && !filtros.prioridades.includes(e.prioridade.chave)) return false
+    if (filtros.statusMeta.length && !filtros.statusMeta.includes(e.statusMeta.chave)) return false
     if (e.ideb2025 !== null) {
       if (e.ideb2025 < filtros.idebMin || e.ideb2025 > filtros.idebMax) return false
     } else if (filtros.idebMin > FILTROS_PADRAO.idebMin || filtros.idebMax < FILTROS_PADRAO.idebMax) {

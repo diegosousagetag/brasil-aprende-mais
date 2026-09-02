@@ -1,5 +1,21 @@
 import Papa from 'papaparse'
 
+// Normaliza um cabeçalho de coluna para o formato canônico usado neste
+// painel (ex.: COD_INEP, ETAPA_ENSINO). Planilhas reais costumam variar a
+// pontuação e manter acentos ("CÓD_INEP", "ETAPA/ENSINO", "PERC. FREQ.
+// SIGEAM"), então: remove um BOM perdido, tira os acentos (NFD), troca
+// qualquer sequência de caracteres não alfanuméricos por "_" e maiuscula.
+export function normalizarCabecalho(h) {
+  return (h || '')
+    .replace(/^﻿/, '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+}
+
 // Todos os modelos deste painel usam ";" como separador (padrão do Excel em
 // pt-BR) e vírgula como separador decimal — ver public/dados-modelo/*.csv.
 export function analisarCsv(textoOuArquivo) {
@@ -8,9 +24,7 @@ export function analisarCsv(textoOuArquivo) {
       header: true,
       delimiter: ';',
       skipEmptyLines: true,
-      // O replace cobre o caso raro de um BOM (U+FEFF) sobrar no primeiro
-      // cabeçalho — .trim() sozinho não remove esse caractere.
-      transformHeader: (h) => h.replace(/^﻿/, '').trim().toUpperCase(),
+      transformHeader: normalizarCabecalho,
       transform: (v) => (typeof v === 'string' ? v.trim() : v),
       complete: (resultado) => resolve(resultado),
       error: (erro) => reject(erro),
@@ -38,7 +52,7 @@ const ASSINATURAS = {
 }
 
 export function identificarAba(colunas) {
-  const setColunas = new Set(colunas.map((c) => c.trim().toUpperCase()))
+  const setColunas = new Set(colunas.map(normalizarCabecalho))
   for (const [aba, chaves] of Object.entries(ASSINATURAS)) {
     if (chaves.some((chave) => setColunas.has(chave))) return aba
   }

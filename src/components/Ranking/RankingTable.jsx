@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PrioridadeBadge from '../UI/PrioridadeBadge'
+import StatusMetaBadge from '../UI/StatusMetaBadge'
 import EstadoVazio from '../UI/EstadoVazio'
-import { formatarIdeb } from '../../utils/format'
+import { formatarIdeb, formatarPercentual } from '../../utils/format'
 
 const COLUNAS = [
   { chave: 'ideb2025', rotulo: 'IDEB 2025' },
+  { chave: 'frequenciaSigeam', rotulo: 'Frequência' },
   { chave: 'nomeEscola', rotulo: 'Escola' },
   { chave: 'municipio', rotulo: 'Município' },
 ]
@@ -64,6 +66,7 @@ export default function RankingTable({ escolas, onSelecionar, limite, mostrarLin
               </th>
             ))}
             <th>Etapa</th>
+            <th>Status da meta</th>
             <th>Prioridade</th>
             {mostrarLinkDetalhe && <th></th>}
           </tr>
@@ -75,6 +78,7 @@ export default function RankingTable({ escolas, onSelecionar, limite, mostrarLin
               <td>
                 <span className="ideb-numero">{formatarIdeb(e.ideb2025)}</span>
               </td>
+              <td>{formatarPercentual(e.frequenciaSigeam, 1)}</td>
               <td>
                 <div className="nome-escola-cel">
                   <strong>{e.nomeEscola}</strong>
@@ -83,6 +87,9 @@ export default function RankingTable({ escolas, onSelecionar, limite, mostrarLin
               </td>
               <td>{e.municipio}</td>
               <td>{e.etapa}</td>
+              <td>
+                <StatusMetaBadge status={e.statusMeta} />
+              </td>
               <td>
                 <PrioridadeBadge prioridade={e.prioridade} />
               </td>

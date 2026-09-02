@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useDados } from '../../context/DataContext'
 import { useFiltros } from '../../context/FiltersContext'
-import { FAIXAS_PRIORIDADE, normalizarBusca } from '../../utils/format'
+import { FAIXAS_PRIORIDADE, STATUS_META, normalizarBusca } from '../../utils/format'
 
 function opcoesUnicas(escolas, campo) {
   return Array.from(new Set(escolas.map((e) => e[campo]).filter(Boolean))).sort((a, b) =>
@@ -59,6 +59,26 @@ export default function FilterPanel() {
               onClick={() => alternarValorLista('prioridades', f.chave)}
             >
               {f.rotulo}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <hr className="regra" />
+
+      <div className="grupo-filtro">
+        <div className="grupo-filtro-titulo">
+          <span className="rotulo-editorial">Status da meta</span>
+        </div>
+        <div className="chips-prioridade">
+          {STATUS_META.map((s) => (
+            <button
+              key={s.chave}
+              type="button"
+              className={`chip-prioridade${filtros.statusMeta.includes(s.chave) ? ' selecionado' : ''}`}
+              onClick={() => alternarValorLista('statusMeta', s.chave)}
+            >
+              {s.rotulo}
             </button>
           ))}
         </div>

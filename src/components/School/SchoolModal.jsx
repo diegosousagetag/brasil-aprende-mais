@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import PrioridadeBadge from '../UI/PrioridadeBadge'
-import { formatarIdeb, formatarNumero, LIMIAR_IDEB_PAINEL } from '../../utils/format'
+import StatusMetaBadge from '../UI/StatusMetaBadge'
+import { formatarIdeb, formatarNumero, formatarPercentual, LIMIAR_IDEB_PAINEL } from '../../utils/format'
 
 function CampoIndicador({ rotulo, valor }) {
   return (
@@ -58,9 +59,17 @@ export default function SchoolModal({ escola, onFechar }) {
                     : 'Acima da referência do painel'}
               </div>
             </div>
+            <div className="kpi" style={{ flex: '1 1 140px' }}>
+              <div className="rotulo-editorial">Frequência (SIGEAM)</div>
+              <div className="valor">{formatarPercentual(escola.frequenciaSigeam, 1)}</div>
+            </div>
             <div style={{ flex: '1 1 140px', display: 'flex', flexDirection: 'column', gap: 8 }}>
               <div className="rotulo-editorial">Classificação</div>
               <PrioridadeBadge prioridade={escola.prioridade} />
+            </div>
+            <div style={{ flex: '1 1 140px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div className="rotulo-editorial">Status da meta</div>
+              <StatusMetaBadge status={escola.statusMeta} />
             </div>
           </div>
 

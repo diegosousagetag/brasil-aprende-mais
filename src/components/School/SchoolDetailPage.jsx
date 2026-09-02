@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import PageHeader from '../Layout/PageHeader'
 import PrioridadeBadge from '../UI/PrioridadeBadge'
+import StatusMetaBadge from '../UI/StatusMetaBadge'
 import Kpi from '../UI/Kpi'
 import EstadoVazio from '../UI/EstadoVazio'
 import { useDados } from '../../context/DataContext'
-import { formatarIdeb, formatarNumero, LIMIAR_IDEB_PAINEL } from '../../utils/format'
+import { formatarIdeb, formatarNumero, formatarPercentual, LIMIAR_IDEB_PAINEL } from '../../utils/format'
 import { gerarSugestoesPlanoAcao } from '../../utils/planoAcao'
 
 const CICLOS_IDEB = [2019, 2021, 2023, 2025]
@@ -118,7 +119,12 @@ export default function SchoolDetailPage() {
         dateline={`INEP ${escola.codInep} · ${escola.etapa} · ${escola.rede}`}
         titulo={escola.nomeEscola}
         descricao={`${escola.municipio} · Coordenadoria ${escola.coordenadoria}`}
-        acoes={<PrioridadeBadge prioridade={escola.prioridade} />}
+        acoes={
+          <div className="flex-linha gap-8" style={{ flexWrap: 'wrap' }}>
+            <PrioridadeBadge prioridade={escola.prioridade} />
+            <StatusMetaBadge status={escola.statusMeta} />
+          </div>
+        }
       />
 
       <div className="grade-kpi">
@@ -127,6 +133,11 @@ export default function SchoolDetailPage() {
           rotulo="Meta pactuada Inep"
           valor={escola.metaPactuadaInep === null ? '— não informada' : formatarIdeb(escola.metaPactuadaInep)}
           tom="dourado"
+        />
+        <Kpi
+          rotulo="Frequência (SIGEAM)"
+          valor={formatarPercentual(escola.frequenciaSigeam, 1)}
+          tom="verde"
         />
         <Kpi
           rotulo={`Distância p/ referência do painel (${LIMIAR_IDEB_PAINEL.toFixed(1).replace('.', ',')})`}

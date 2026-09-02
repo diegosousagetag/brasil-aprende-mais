@@ -8,7 +8,7 @@ const DEFINICOES = [
     titulo: 'Escolas',
     urlModelo: '/dados-modelo/escolas.csv',
     descricao:
-      'Identificação, rede, coordenadoria e infraestrutura (biblioteca, laboratório, transporte, conectividade, obras). Uma linha por CÓD_INEP + ETAPA_ENSINO.',
+      'Identificação, rede, coordenadoria, infraestrutura (biblioteca, laboratório, transporte, conectividade, obras) e frequência escolar (PERC_FREQ_SIGEAM). Uma linha por CÓD_INEP + ETAPA_ENSINO.',
     colunasObrigatorias: ['COD_INEP', 'NOME_ESCOLA', 'ETAPA_ENSINO', 'MUNICIPIO'],
   },
   {
@@ -16,7 +16,7 @@ const DEFINICOES = [
     titulo: 'Desempenho IDEB',
     urlModelo: '/dados-modelo/desempenho-ideb.csv',
     descricao:
-      'Nota do IDEB por edição, meta pactuada junto ao Inep e volume de matrículas/turmas. Junta-se às Escolas por CÓD_INEP + ETAPA_ENSINO.',
+      'Nota do IDEB por edição, meta pactuada junto ao Inep e volume de matrículas/turmas. O status "Meta atingida/não atingida" é calculado automaticamente a partir do IDEB e da meta. Junta-se às Escolas por CÓD_INEP + ETAPA_ENSINO.',
     colunasObrigatorias: ['COD_INEP', 'ETAPA_ENSINO', 'IDEB_2025'],
   },
   {
